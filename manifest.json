@@ -1,0 +1,11 @@
+{
+  "name": "Nova",
+  "description": "Clean, dark, black and white, with a live Andromeda galaxy behind everything. Its stars move at speeds measured by astronomers.",
+  "preview": "pictures/album.png",
+  "readme": "README.md",
+  "usercss": "theme/user.css",
+  "schemes": "theme/color.ini",
+  "include": ["https://cdn.jsdelivr.net/gh/XCreativeNameX/nova-spicetify@main/theme/theme.js"],
+  "authors": [{ "name": "XCreativeNameX", "url": "https://github.com/XCreativeNameX" }],
+  "tags": ["dark", "minimal", "black and white", "animated", "space"]
+}

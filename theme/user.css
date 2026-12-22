@@ -1,0 +1,63 @@
+/* Nova: clean, dark, black and white. White means it can be pressed, is chosen, or is playing. Only covers have color. */
+:root {
+  --page: #0a0a0a; --raise: #141414; --tone: #1e1e1e; --edge: #262626; --line: #3d3d3d; --ink: #ededed; --dim: #a1a1a1; --well: #0f0f0f;
+  --round: 10px; --out: cubic-bezier(.2, .9, .3, 1);
+  --veil: .74; /* how much the galaxy is darkened behind pages: 0 is full brightness, 1 hides it */
+}
+html { background: #000 !important; }
+body { background: none !important; } /* the galaxy sits between the two */
+#nova-galaxy { position: fixed; inset: 0; z-index: -1; width: 100%; height: 100%; }
+#main, .Root, .Root__globalNav { background: none !important; }
+.Root__top-container { background: rgb(0 0 0 / .7) !important; } /* top bar and the gaps between panels */
+.main-trackList-trackList { --text-subdued: #bdbdbd; --spice-subtext: #bdbdbd; }
+.main-card-card, .main-trackList-trackList { text-shadow: 0 0 3px #000, 0 0 8px #000; }
+::selection { background: var(--ink); color: var(--page); }
+
+/* ---------- panels: thin borders, soft corners ---------- */
+.Root__main-view, .Root__right-sidebar { border-radius: 12px !important; overflow: hidden; box-shadow: inset 0 0 0 1px var(--edge); }
+.Root__main-view { background: rgb(10 10 10 / calc(1 - (1 - var(--veil)) / .3)) !important; }
+.Root__right-sidebar { background: rgb(15 15 15 / .88) !important; }
+.Root__nav-bar, .main-yourLibraryX-entryPoints { border-radius: 12px !important; }
+.main-yourLibraryX-entryPoints, .main-yourLibraryX-libraryContainer { background: var(--well) !important; }
+.Root__right-sidebar aside, .Root__right-sidebar aside > div, .main-nowPlayingView-mainWrapper { background: none !important; }
+.Root__now-playing-bar { background: var(--page) !important; border-top: 1px solid var(--edge); }
+
+/* ---------- no color washes behind pages ---------- */
+.main-home-homeHeader, .main-home-filterChipsSection, .main-entityHeader-backgroundColor, .main-actionBarBackground-background,
+.playlist-playlist-actionBarBackground-background, :has(> .playlist-playlist-actionBarBackground-background) { background: none !important; }
+.artist-artistVerifiedBadge-wrapper { filter: grayscale(1); }
+img[src*="equaliser"] { filter: grayscale(1) brightness(1.6); }
+.main-topBar-background { background: var(--page) !important; }
+.main-trackList-trackListHeaderStuck { background: var(--page) !important; }
+
+/* ---------- artist photo: Spotify pins it and hides it under a solid page, here it scrolls along and fades into the galaxy ---------- */
+.main-view-container { timeline-scope: --page; }
+.main-view-container__scroll-node > [data-overlayscrollbars-viewport] { scroll-timeline: --page y; }
+.main-view-container :not(.main-view-container__scroll-node *):has(> [style^="background-image"]) > div {
+  height: 40vh !important; mask-image: linear-gradient(#000 55%, #0000); animation: nova-away linear both; animation-timeline: --page; animation-range: 0px 100vh;
+}
+@keyframes nova-away { to { translate: 0 -100vh; } }
+
+/* ---------- things you press ---------- */
+button, a, .main-card-card, .main-trackList-trackListRow { transition: color .1s, background-color .1s, border-color .1s, transform .1s var(--out); }
+:focus-visible { outline-color: var(--ink) !important; }
+.view-homeShortcutsGrid-shortcut { border-radius: var(--round) !important; background: rgb(20 20 20 / .82) !important; box-shadow: inset 0 0 0 1px var(--edge); }
+.view-homeShortcutsGrid-shortcut:hover { background: var(--tone) !important; box-shadow: inset 0 0 0 1px var(--line); }
+.main-card-card, .main-cardImage-imageWrapper { border-radius: 12px !important; }
+.main-trackList-trackListRow { border-radius: var(--round) !important; }
+.main-trackList-trackListRow:hover, .main-trackList-trackListRow.main-trackList-selected { background: rgb(30 30 30 / .9) !important; }
+.main-contextMenu-menu { border: 1px solid var(--line); border-radius: 12px; background: var(--raise) !important; box-shadow: 0 16px 40px #000a, 0 2px 8px #0008; }
+.main-contextMenu-menuItemButton { border-radius: 7px; }
+.marketplace-card, .marketplace-card--installed { border-color: var(--line) !important; }
+.marketplace-header { background: none !important; }
+
+/* Spotify keeps its own green for hovering, pressing and switched-on things */
+.encore-dark-theme .encore-bright-accent-set, .encore-dark-theme .encore-positive-set {
+  --background-highlight: #fff !important; --background-press: #c8c8c8 !important;
+  --background-elevated-base: #ededed !important; --background-elevated-highlight: #fff !important; --background-elevated-press: #c8c8c8 !important;
+}
+.encore-dark-theme, .encore-dark-theme [class*="-set"]:not(.encore-bright-accent-set, .encore-positive-set) {
+  --text-bright-accent: #fff !important; --text-positive: #fff !important; --essential-bright-accent: #fff !important; --essential-positive: #fff !important;
+}
+.progress-bar { --is-active-fg-color: #fff !important; }
+.main-contextMenu-menuItemButton[role=menuitemradio][aria-checked=true], .jNp7BmFMkH92rh0cQszl.btmXVvERhHdLVKPwKrwD, .bDifVTHQsNVShOKnNMWq[aria-checked=true] { color: #fff !important; }
