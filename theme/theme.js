@@ -23,13 +23,14 @@
   if (!gl) return; // no graphics card support: the theme is plain black
   document.body.prepend(canvas);
 
+  const view = window.novaView || { middle: ".6, .46", zoom: .0428 }; // the wallpaper sets its own
   const shared = `#version 300 es
   precision highp float;
-  uniform vec2 size; uniform float time, dpr, speed[31];
+  uniform vec2 size; uniform float time, speed[31];
   uniform sampler2D map;
   const float STEP = ${STEP}, TURN = .42, TIP = ${56 * Math.PI / 180};
-  const vec2 MID = vec2(.6, .46);
-  float kpc() { return max(size.x * .66, size.y) * .0428; } // pixels per kiloparsec
+  const vec2 MID = vec2(${view.middle});
+  float kpc() { return max(size.x * .66, size.y) * ${view.zoom}; } // pixels per kiloparsec
   float omega(float r) { int i = int(min(r, 29.)); return mix(speed[i], speed[i + 1], min(r - float(i), 1.)) / max(r, .5) * ${.0010227 * MYR}; }
   float still(float r, float th) { return textureLod(map, .5 + .5 * r / ${EDGE} * vec2(cos(th), sin(th)), 0.).r * 2.55; }
   // the pattern stays, its clumps ride along with the gas while they last: two sets, one fading in as the other fades out
@@ -86,13 +87,14 @@
   }
   void main() {
     int kind = int(look.x);
-    float along = float(gl_VertexID / 2), side = float(gl_VertexID % 2) * 2. - 1., wide = look.w * dpr;
+    float along = float(gl_VertexID / 2), side = float(gl_VertexID % 2) * 2. - 1., wide = look.w * max(size.x * .5625, size.y) / 1080.; // same look on any screen
     float bright = .3 + .7 * pow(look.y, 3.);
     vec2 p, way = vec2(1, 0);
     if (kind == 4) p = orbit.xy * size - along * way * wide; // stars of our own galaxy in front: they do not turn
     else {
       vec3 now = where(time);
-      vec2 head = place(now), tail = place(where(time - look.z));
+      float back = kind == 1 ? min(look.z, fract(time * wave.x / ${LOOP}. + wave.y) * ${LOOP}. * .99 / wave.x) : look.z; // no trail from before it was born
+      vec2 head = place(now), tail = place(where(time - back));
       way = head - tail; way = length(way) > .001 ? normalize(way) : vec2(1, 0);
       p = mix(head, tail - way * wide, along);
       float r = length(now.xy), dust = spot(r, atan(now.y, now.x));
@@ -184,7 +186,6 @@
   function use(made, time) {
     gl.useProgram(made);
     gl.uniform1f(gl.getUniformLocation(made, "time"), time);
-    gl.uniform1f(gl.getUniformLocation(made, "dpr"), devicePixelRatio);
     gl.uniform1fv(gl.getUniformLocation(made, "speed"), SPEED);
     gl.uniform2f(gl.getUniformLocation(made, "size"), canvas.width, canvas.height);
   }

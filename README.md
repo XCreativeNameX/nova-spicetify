@@ -10,6 +10,10 @@ A clean, dark, black and white Spotify theme with a live Andromeda galaxy behind
 
 Find **Nova** under Themes in the [Spicetify Marketplace](https://github.com/spicetify/marketplace), or on Windows download this page and run `install.ps1`.
 
+## Wallpaper Engine
+
+The same galaxy also works as a live desktop wallpaper: download this page, run `install-wallpaper.ps1`, then pick **Nova** under Installed in Wallpaper Engine.
+
 ## The galaxy
 
 ![Ten seconds of the galaxy without Spotify on top](pictures/andromeda.webp)
